@@ -315,12 +315,12 @@ type ActionableTodoItem = HassTodoItem & {
 
 const MAX_GITHUB_BODY_BYTES = 60_000
 const MAX_WORKER_OUTPUT_BYTES = 50 * 1024 * 1024
-export const WORKER_COPILOT_MODEL = 'claude-opus-5.5'
-export const WORKER_COPILOT_REASONING_EFFORT = 'high'
+export const WORKER_COPILOT_MODEL = 'claude-opus-5.6'
+export const WORKER_COPILOT_REASONING_EFFORT = 'medium'
 const WORKER_SANDBOX_MCP_SERVER = 'admin-issue-worker'
 // Claude Code is the fallback when Copilot reports a usage or rate limit.
-export const WORKER_CLAUDE_MODEL = 'claude-opus-5-5'
-export const WORKER_CLAUDE_EFFORT = 'high'
+export const WORKER_CLAUDE_MODEL = 'claude-opus-5-6'
+export const WORKER_CLAUDE_EFFORT = 'medium'
 const RESEARCH_MOUNT_RETRY_TARGET = {
   issueNumber: 242,
   uid: '9ec721c0-b834-11f1-9e46-525400aeeeef',
@@ -5256,7 +5256,7 @@ async function validateCommittedCandidate(
 
 export function workerCommitTrailer(record: Pick<AdminIssueRecord, 'receipts'>) {
   return record.receipts.lastWorkerProvider === 'claude'
-    ? 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+    ? 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
     : 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>'
 }
 
