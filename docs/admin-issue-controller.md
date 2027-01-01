@@ -32,14 +32,14 @@ secret handling.
 
 The controller registers the project `admin_issue_workspace` MCP server beside
 `hass` in the worker home's `mcp-config.json`, with built-in MCP servers
-disabled. The worker runs Copilot CLI (`claude-opus-5.5`, `high` reasoning
+disabled. The worker runs Copilot CLI (`claude-opus-5.6`, `medium` reasoning
 effort) with `--allow-all-tools`, `--allow-all-paths`, and
 `--allow-all-urls`. This is an unrestricted CLI tool surface, including for
 research-only workers; research-only behavior remains an instruction and
 controller-enforced outcome/worktree guard, not a model permission allowlist.
 
 When Copilot CLI reports a usage-quota or rate-limit failure, the same run falls
-back to Claude Code (`claude-opus-5-5`, `high` effort) with the same prompt,
+back to Claude Code (`claude-opus-5-6`, `medium` effort) with the same prompt,
 media, sandbox and HASS MCP configuration: `--strict-mcp-config` with a
 Claude-format copy of the two MCP servers under the worker home's `.claude/`,
 `--setting-sources user`, `--permission-mode bypassPermissions`, and hooks
@@ -161,7 +161,7 @@ existing candidate, merge, deployment, or completion gates.
    edits rather than treating a numeric comment cursor as proof that the
    content has not changed.
 5. Create or resume the stable UUID-bound Copilot CLI session with
-   `claude-opus-5.5` at `high` reasoning effort, the isolated repository tool,
+   `claude-opus-5.6` at `medium` reasoning effort, the isolated repository tool,
    and the operator's configured `hass` MCP server. The session resumes only
    when its state exists under the worker's `COPILOT_HOME/session-state`.
    A Claude Code fallback run uses the same UUID but resumes only its own
@@ -615,7 +615,7 @@ Prerequisites:
 - `gh auth status` succeeds for the pinned repository owner;
 - Docker and GitHub Copilot CLI (`copilot`) are available to the user
   service, and the `gh` account has a Copilot plan that can use
-  `claude-opus-5.5`;
+  `claude-opus-5.6`;
 - for the fallback, Claude Code (`claude`) is on the service `PATH` and
   `~/.config/admin-issue-controller/claude-token` (or the configured
   `claudeTokenPath`) holds a token from `claude setup-token` and is readable

@@ -4700,7 +4700,7 @@ describe('admin issue controller security configuration', () => {
     expect(workerSessionExists({ workerHome }, randomUUID())).toBe(false)
     expect(workerSessionExists({ workerHome }, '../escape')).toBe(false)
 
-    const commonArgs = ['--model', 'claude-opus-5.5']
+    const commonArgs = ['--model', 'claude-opus-5.6']
     expect(buildCopilotWorkerArgs(sessionId, 'admin-issue-167-task', commonArgs, false)).toEqual([
       `--session-id=${sessionId}`,
       '--name',
@@ -4736,7 +4736,7 @@ describe('admin issue controller security configuration', () => {
     // Copilot session state under the same ID does not count as a Claude transcript.
     expect(workerSessionExists({ workerHome }, sessionId)).toBe(false)
 
-    const commonArgs = ['--print', '--model', 'claude-opus-5-5']
+    const commonArgs = ['--print', '--model', 'claude-opus-5-6']
     expect(buildClaudeWorkerArgs(sessionId, 'admin-issue-167-task', commonArgs, false)).toEqual([
       '--session-id',
       sessionId,
@@ -4804,7 +4804,7 @@ describe('admin issue controller security configuration', () => {
     }).catch((error: unknown) => error)
     expect(isCommandSpawnFailure(timedOut)).toBe(false)
     expect(workerCommitTrailer({ receipts: { lastWorkerProvider: 'claude' } }))
-      .toBe('Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>')
+      .toBe('Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>')
     expect(workerCommitTrailer({ receipts: {} }))
       .toBe('Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>')
   })
@@ -6587,8 +6587,8 @@ describe('admin issue controller security configuration', () => {
 
   it('pins the worker model and grants the worker unrestricted CLI permissions', () => {
     const controller = readFileSync(resolve(process.cwd(), 'scripts/admin-issue-controller.ts'), 'utf8')
-    expect(controller).toContain("WORKER_COPILOT_MODEL = 'claude-opus-5.5'")
-    expect(controller).toContain("WORKER_COPILOT_REASONING_EFFORT = 'high'")
+    expect(controller).toContain("WORKER_COPILOT_MODEL = 'claude-opus-5.6'")
+    expect(controller).toContain("WORKER_COPILOT_REASONING_EFFORT = 'medium'")
     expect(controller).toContain("'--reasoning-effort',\n    WORKER_COPILOT_REASONING_EFFORT")
     expect(controller).toContain("'--disable-builtin-mcps'")
     expect(controller).toContain("'--no-ask-user'")
@@ -6597,8 +6597,8 @@ describe('admin issue controller security configuration', () => {
     expect(controller).toContain(
       'buildCopilotWorkerArgs(run.sessionId, record.sessionName, commonArgs, resume)',
     )
-    expect(controller).toContain("WORKER_CLAUDE_MODEL = 'claude-opus-5-5'")
-    expect(controller).toContain("WORKER_CLAUDE_EFFORT = 'high'")
+    expect(controller).toContain("WORKER_CLAUDE_MODEL = 'claude-opus-5-6'")
+    expect(controller).toContain("WORKER_CLAUDE_EFFORT = 'medium'")
     expect(controller).toContain("'--strict-mcp-config'")
     expect(controller).toContain("'--setting-sources',\n    'user'")
     expect(controller).toContain('disableAllHooks: true')
